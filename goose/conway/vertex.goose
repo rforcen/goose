@@ -43,29 +43,4 @@ inline fn to_bytes<T>(a: Vertex<T>) -> u8[3] {
     ret[2] = (a.z * 255.0) as u8;
     return ret;
 }
-
-// test
-fn test_vertex() {
-    var v0 = Vertex<f32> { x: 1.0, y: 2.0, z: 3.0 };
-    var v1 = Vertex<f32> { x: 4.0, y: 5.0, z: 6.0 };
-    var v2 = v0 + v1;
-    var v3 = add(v0, 1.0);
-    var v4 = v0 - v1;
-    var v5 = sub(v0, 1.0);
-    var v6 = v1 * v1;
-    var v7 = v1 * 2.0;
-    var v8 = v1 / v1;
-    var v9 = v1 / 2.0;
-
-    v0 = v0 * v1;
-    v0 = -v0;
-
-    print(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9);
-    var v10 = normalize(v0);
-    var v11 = max_abs(v0);
-    var v12 = tween(v0, v1, 0.5);
-    var v13 = normal(v0, v1, v2);
-    print(v10, v11, v12, dot(v0, v1), cross(v2, v3), v13);
-}
-
-// fn main() { test_vertex(); }
+inline fn to_RGBA<T>(a: Vertex<T>) -> u8[4] { [(a.x * 255.0) as u8, (a.y * 255.0) as u8, (a.z * 255.0) as u8, 255] }

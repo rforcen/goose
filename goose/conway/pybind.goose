@@ -5,29 +5,25 @@ import common;
 //
 import ffi;
 
-// c bindings - helpers to malloc & copy data to a c pool
-// allocate a buffer & copy data to it, return pointer as u64
-// use bytes_of to convert to u8[:]
-extern fn gs_alloc_copy(src: const u8[:], size_ot_T: u64) -> u64;
-extern fn gs_free(ptr: u64);
+// c bindings - helpers to get addresses of data
+extern fn gs_get_addr(src: const u8[:]) -> u64; // get the address of the data in slice
 
-// convert faces, vertices, colors [] to global allocated buffer (u64)
-// this requires using a small c wrapper to alloc & memcpy the data
+// convert pointer of faces, vertices, colors [] to u64
 fn serialize(p: Polyhedron&) -> u64, u32, u64, u32, u64, u32 {
-    const Size_u32: u32 = 4;
-    const Size_f32: u32 = 4;
-
     return
         // faces
-        gs_alloc_copy(bytes_of(p.faces), Size_u32),
+        gs_get_addr(bytes_of(p.faces)),
         p.faces.len as u32,
         // vertexes
-        gs_alloc_copy(bytes_of(p.vertexes), Size_f32),
+        gs_get_addr(bytes_of(p.vertexes)),
         (p.vertexes.len * 3) as u32,
         // colors
-        gs_alloc_copy(bytes_of(p.colors), Size_f32),
+        gs_get_addr(bytes_of(p.colors)),
         (p.colors.len * 3) as u32;
 }
+
+// global polyhedron instance to bind with python
+var glPoly = Polyhedron {};
 
 // apply transform string
 export fn transform(
@@ -40,10 +36,10 @@ export fn transform(
 ) -> u32 {
     var tr = ffi::cstr(tr); // extract transformation string
 
-    var p = Polyhedron {};
-    let t_ms = p.conway(tr, n);
+    let t_ms = glPoly.conway(copy(tr), n);
+
     // serialize in global buffers
-    faces, faces_len, vertexes, vertexes_len, colors, colors_len = p.serialize();
+    faces, faces_len, vertexes, vertexes_len, colors, colors_len = glPoly.serialize();
 
     return t_ms;
 }
@@ -53,7 +49,7 @@ export fn write_ply(tr:u64, filename:u64) {
     var filename = ffi::cstr(filename); // extract filename
     
     var p = Polyhedron {};
-    p.conway(tr, 0); // calcs colors so only normals are required ->    
+    p.conway(copy(tr), 0); // calcs colors so only normals are required ->    
 
     p.calc_normals();
 

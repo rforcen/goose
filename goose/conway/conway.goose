@@ -685,23 +685,3 @@ fn hollow(p: Polyhedron&, inset_dist: f32 = 0.2, thickness: f32 = 0.1) {
     newPoly(p, "H", new_faces, new_vertices);
 }
 
-// test
-
-fn test_trans() {
-    var p = Polyhedron {};
-    p.fromStatic(Dodecahedron);
-    print(p.name, ", faces:", p.nFaces(), ", vertices:", p.vertexes.len,);
-
-    let t0 = clock();
-    for i in 2 {
-        hollow(p);
-        print(i + 1, ":", p.name, ", faces:", p.nFaces(), ", vertices:", p.vertexes.len, ", lap:", (1000.0 * (clock() - t0)) as i32, " ms");
-    }
-
-    if false {
-        p.recalc();
-        p.write_PLYbin("conway.ply");
-    }
-}
-
-fn main() { test_trans() }

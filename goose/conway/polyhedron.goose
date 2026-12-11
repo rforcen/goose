@@ -41,6 +41,7 @@ inline fn getFace(p: Polyhedron&, n_face: u32) -> u32[] {
 }
 
 inline fn nFaces(p: Polyhedron&) -> u32 { p.faces_ix.len as u32 }
+inline fn nVertexes(p: Polyhedron&) -> u32 { p.vertexes.len as u32 }
 
 // find the face that includes vertex_id
 fn face_index(p: Polyhedron&, vertex_idx: u32) -> u32 {

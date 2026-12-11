@@ -61,7 +61,8 @@ fn calc_range(result: Face&, from_val: i32, to_val: i32, inclusive: bool) -> Fac
 }
 
 // apply conway transformation 'tr' to poly
-fn conway(p: Polyhedron&, tr: u8[:], n: u32) -> u32 {
+fn conway(p: Polyhedron&, _tr: u8[>..], n: u32) -> u32 {
+    var tr = copy(_tr);
     tr.reverse(); // reverse it to get the original order
 
     // static poly?
