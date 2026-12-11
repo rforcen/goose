@@ -1,4 +1,4 @@
-// waterman poly ui
+// polyhedron ui
 
 import std;
 import vec;
